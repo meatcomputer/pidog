@@ -589,10 +589,8 @@ def main(stdscr):
     # stdscr.move(curses_utils.PAD_Y+1, 0)
     # stdscr.refresh()
 
-    stdscr.nodelay(True) # set non-blocking mode for getch()
-    stdscr.timeout(10)
-    # # TODO:
-    #     # what is the detection interval of getch() in non-blocking mode 
+    # stdscr.nodelay(True) # overridden by timeout(10)
+    stdscr.timeout(10) # set getch() to block for 10ms, serving as the loop interval
 
     while True:
         curses.flushinp()
